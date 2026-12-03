@@ -2,4 +2,6 @@ pandas
 numpy
 matplotlib
 seaborn
-scikit-learngit add README.md requirements.txt
+scikit-learngit
+README.md
+requirements.txt
