@@ -1,108 +1,55 @@
-# Telco Customer Churn Prediction
+# Customer Churn Analysis
 
-## 1. Project Overview
+## Project Overview
+This project explores customer churn patterns to identify customer,
+characteristics associated with leaving a telecommunications company.
 
-This project analyzes customer churn in the telecommunications industry using the IBM Telco Customer Churn dataset. The goal is to understand customer behavior, identify factors associated with churn, and develop machine learning models that predict whether a customer is likely to leave the company.
-
-## 2. Business Problem
-
-Customer churn can reduce recurring revenue and increase the cost of acquiring replacement customers. Telecommunications companies need to understand why customers leave and identify those who may be at risk.
-
-This project aims to use customer data to support data-driven retention strategies.
-
-## 3. Project Objectives
-
-- Explore customer characteristics and churn patterns.
+## Objectives
+- Explore customer demographics, services, contracts, and charges.
 - Identify factors associated with customer churn.
-- Clean and prepare the data for machine learning.
-- Build and evaluate classification models.
-- Translate model results into actionable business recommendations.
+- Prepare the dataset for churn prediction.
 
-## 4. Dataset
+## Exploratory Data Analysis
 
-**Source:** [IBM Telco Customer Churn dataset](https://github.com/IBM/telco-customer-churn-on-icp4d)
+### Key Findings
+- Contract: Month-to-month customers have a churn rate of 42.71%, compared with 2.85% for two-year contracts.
+- Tenure: Newer month-to-month customers have particularly high churn (51.35% among customers with 0–12 months of tenure).
+- Internet Service: Fiber optic customers have a churn rate of 41.89%.
+- Payment Method: Electronic check users have a churn rate of 45.29%.
+- Additional Services: Customers without TechSupport or OnlineSecurity have higher churn rates.
+- Correlation: Tenure and TotalCharges have a strong positive correlation (0.83).
 
-The dataset contains 7,043 customer records and 21 columns, including customer tenure, contract type, monthly charges, internet services, payment methods, and churn status.
+### Visualizations:
 
-**Target variable:** `Churn`
+#### Churn Distribution
+churn_distribution.png
 
-- `Yes`: The customer left the company.
-- `No`: The customer remained with the company.
+#### Numerical distributions using boxplot and histplot
+numerical_distribution_boxplots.png
+numerical_distribution_histplot.png
 
-The dataset is a sample intended for analysis and educational use.
+#### Correlation Heatmap
+correlation_heatmap.png
+#### Customer Churn by Contract and Tenure
+customer_churn_by_contract_and_tenure.png
 
-## 5. Project Structure
+#### Monthly Charges by Internet Service and Churn
+monthly_charges_by_internet_service_and_churn.png
 
-```text
-BusinesPerformance/
-├── data/
-│   └── raw/
-│       └── Telco-Customer-Churn.csv
-├── notebooks/
-├── src/
-├── reports/
-├── main.py
-├── README.md
-├── requirements.txt
-└── .gitignore
-```
+## Conclusion
+The analysis identifies contract type, tenure, internet service, payment method, and additional 
+services as variables associated with customer churn. 
+These patterns can guide further investigation and customer-retention strategies.
 
-## 6. Tools and Technologies
+## Next Steps
+- Prepare and encode the data.
+- Split the data into training and testing sets.
+- Train a classification model.
+- Evaluate predictive performance and identify useful retention insights.
 
+## Tools Used
 - Python
-- pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- scikit-learn
-- PyCharm
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Jupyter Notebook
 - Git and GitHub
-
-## 7. Methodology
-
-1. Data loading and inspection
-2. Data cleaning and preprocessing
-3. Exploratory data analysis (EDA)
-4. Feature engineering and preparation
-5. Model training
-6. Model evaluation
-7. Business insights and recommendations
-
-## 8. Evaluation
-
-Models will be evaluated using appropriate classification metrics, including precision, recall, F1-score, and confusion matrix. ROC-AUC may also be used to assess how well the model distinguishes customers who churn from those who stay.
-
-Because identifying customers at risk of leaving is the main business objective, recall for the churn class will be an important consideration.
-
-## 9. Current Status
-
-**In progress.** The project is being organized and prepared for exploratory data analysis and machine learning.
-
-Results and business recommendations will be added after the analysis and model evaluation are completed.
-
-## 10. How to Run
-
-1. Clone this repository.
-2. Set up a Python virtual environment.
-3. Install the required dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Ensure the dataset is available at `data/raw/Telco-Customer-Churn.csv`.
-5. Run the main script:
-
-   ```bash
-   python main.py
-   ```
-
-## 11. Business Value
-
-The intended outcome is to help telecommunications businesses identify customers at risk of churn and investigate potential retention strategies. Predictions should support business decisions rather than replace customer-service judgment.
-
-## 12. Author
-
-**Hani Assayr**
-
-GitHub: [HaniAssayr](https://github.com/HaniAssayr)
