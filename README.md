@@ -36,20 +36,52 @@ customer_churn_by_contract_and_tenure.png
 #### Monthly Charges by Internet Service and Churn
 monthly_charges_by_internet_service_and_churn.png
 
-## Conclusion
-The analysis identifies contract type, tenure, internet service, payment method, and additional 
-services as variables associated with customer churn. 
-These patterns can guide further investigation and customer-retention strategies.
 
-## Next Steps
-- Prepare and encode the data.
-- Split the data into training and testing sets.
-- Train a classification model.
-- Evaluate predictive performance and identify useful retention insights.
+## Model Development
+
+Three classification models were compared:
+- Logistic Regression
+- Random Forest
+- XGBoost
+Logistic Regression was selected based on the initial model comparison and 
+further optimized using cross-validation,hyperparameter tuning, and 
+classification threshold evaluation.
+
+### Final Model Performance
+
+The selected Logistic Regression model achieved the following results on the test set:
+
+Metric        Churn Class 
+Precision      50% 
+Recall         79% 
+F1-score       61% 
+
+**Overall accuracy:74%**
+
+The model identifies approximately 79% of customers who churn. 
+However, its 50% precision indicates that some customers flagged as potential churners will not actually leave.
+
+### Threshold Optimization
+
+Different classification thresholds were evaluated to understand the trade-off between precision and recall. 
+A threshold of (0.50) achieved the highest F1-score among the tested thresholds, 
+providing a balance between identifying churners and limiting false-positive predictions.
+
+## Conclusion
+
+This project explored customer churn patterns and developed a machine learning model to predict potential churn.
+Logistic Regression was selected and optimized to identify at-risk customers, 
+achieving 79% recall on the reported test evaluation.
+
+The results demonstrate the potential of machine learning to support customer retention efforts while
+highlighting the trade-off between detecting churners and generating false positives.
 
 ## Tools Used
+
 - Python
 - Pandas and NumPy
 - Matplotlib and Seaborn
+- Scikit-learn
+- XGBoost
 - Jupyter Notebook
-- Git and GitHub
+- Git and GitHub  
